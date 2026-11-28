@@ -46,8 +46,6 @@ for r in sorted(radios, key=lambda x: x.get("name", "")):
 print("\n=== music/browse ===")
 root_items = ma_command("music/browse")
 for item in root_items:
-   # Sucht gezielt nach dem Sendspin-Ordner (oder anderen externen Eingängen)
-   # if "sendspin" in item.get("path", "").lower():
    if True:
       sub_items = ma_command("music/browse", {"path": item["path"]})
       for sub in sub_items:
