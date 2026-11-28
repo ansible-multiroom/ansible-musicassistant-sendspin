@@ -72,7 +72,6 @@ In the `a2s` dict, the keys have the following meanings:
 * `source`: The alsa audio source to *capture* the audio from. Should be a permanent alsa soundcard where you always can capture audio from.
 * `sendspin_own_port`/`sendspin_ma_url`: See in first example.
 * `sendspin_ma_name`: This is the name of this sendspin client that will be shown in the musicassistant GUI. As there can be multiple sources from the same host, you should qualify the name with the type of the source (like `linein` in the example).
-* `sink`: The alsa audio sink to *play* the audio to. Should be a real sound card endpoint with the loudspeakers directly connected to it (at least as long as you want the multiroom experience).
 
 ### Example 3: Bluetooth as musicassistant sendspin audio source
 
