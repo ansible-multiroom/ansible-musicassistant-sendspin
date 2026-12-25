@@ -8,3 +8,12 @@
     masked: no
     enabled: yes
   ignore_errors: "{{ ansible_check_mode }}"
+
+- name: Prune old Music Assistant images
+  listen: "Restart Music Assistant"
+  become: true
+  become_user: "{{ musicassistant_user }}"
+  containers.podman.podman_prune:
+    system: true
+    system_all: true
+  ignore_errors: "{{ ansible_check_mode }}"
