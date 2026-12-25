@@ -10,4 +10,4 @@ plumbings:
       source: "dsnoop:CARD=sndrpihifiberry,DEV=0"
       sendspin_own_port: 8940
       sendspin_ma_url: "ws://wohnen.iselin.net:8927/sendspin"
-      sendspin_ma_name: "linein_{{ ansible_facts['hostname'] }}"
+      sendspin_ma_name: "{{ ansible_facts['hostname'] }}_cd"
