@@ -34,7 +34,8 @@ The components are configured via the `plumbings` variable which is a list of co
 * the `bluealsa` soundcard is ephemeral and is really usable only as long as there is an actual bluetooth connection. On the other hand, both **a2h** and **a2s** are only working properly (i.e. start their http/sendspin service) when there is actually audio data available. Therefore **a2h** and **a2s** must not directly **capture** from `bluealsa`. See below for examples with `bluealsa`.
 * **s2a** is used as part of the multiroom experience and should play to an alsa sink that is directly connected to physical audio sink (e.g. loudspeaker). Otherwise you would introduce varying delays that would ruin the synchronous multiroom experience.
 * While *sendspin* usually relies on autodetection via mDNS, the implementation here fully relies on the sendspin clients to actively contact audioassistant.
-* Each plumbing has a `name` key. The value should consist of lower case letters, numbers, and underscores only. It is used for file and directory names etc. and must be unique for that target host. Should you decide to **change** the value of the `name` key after having deployed, you will need to cleanup all remnants on the target hosts manually after redeployment.
+* Each plumbing has a `name` key. The value should consist of lower case letters, numbers, and underscores only. It is used for file and directory names etc. and must be unique for that target host. Should you decide to **change** the value of the `name` key after having deployed, you will need to cleanup all remnants of the old `name` on the target hosts manually after redeployment.
+* Both **a2s** and **s2a** sendspin entries have a `sendspin_ma_name` key. Its value can be changed and is visible in musicassistant immediately after executing the playbook which triggers a restart of the sendspin process after such a change.
 
 ### Example 1: Sendspin Loudspeaker
 
@@ -64,7 +65,7 @@ plumbings:
       source: "dsnoop:CARD=sndrpihifiberry,DEV=0"
       sendspin_own_port: 8940
       sendspin_ma_url: "ws://<your musicassistant server name or ip address>:8927/sendspin"
-      sendspin_ma_name: "linein_{{ ansible_facts['hostname'] }}"
+      sendspin_ma_name: "{{ ansible_facts['hostname'] }}_linein"
 ~~~
 
 In the `a2s` dict, the keys have the following meanings:
@@ -85,7 +86,7 @@ plumbings:
       source: dsnoop:CARD=Loopback,DEV=1,SUBDEV=0
       sendspin_own_port: 8941
       sendspin_ma_url: "ws://<your musicassistant server name or ip address>:8927/sendspin"
-      sendspin_ma_name: "bluetooth_{{ ansible_facts['hostname'] }}"
+      sendspin_ma_name: "{{ ansible_facts['hostname'] }}_bluetooth"
 ~~~
 
 Here we have **a2a** and **a2s** used for one plumbing, connected via a Loopback alsa audio card. Routing via **a2a** first is required for bluetooth connections (see above).  The Loopback card works as follows:

@@ -21,7 +21,7 @@ For the Music Assistant host, the bare minimum is a Pi 4 with 2G of RAM (more is
 For the central Music Assistant node:
 * [`smb_mount`](roles/smb_mount/README.md): mount remote audio library read only, useful for musicassistant
 * [`musicassistant`](roles/musicassistant/README.md): Downloads and deploys the current version of the music assistant container
-* [`maclient`](roles/maclient/README.md): Installs a venv with the music assistant client library and a demo tool to migrate mpd playlists to musicassistant and a tool to list the name and URIs of all current musicassistant sources, players and radios
+* [`maclient`](roles/maclient/README.md): Installs a venv with the music assistant client library and two python tools using the client library and/or the musicassistant api.
 
 For plumbing audio sinks and sources on all nodes to Music Assistant:
 * [`asound_conf`](roles/asound_conf/README.md): Configures a default data rate for `dsnoop` and `dmix` devices
@@ -30,7 +30,7 @@ For plumbing audio sinks and sources on all nodes to Music Assistant:
 Network Helper for selected hosts:
 * [`vwbridge`](roles/vwbridge/README.md): Configures a wired Pi as WLAN extender.
 
-For more details, please check the linked README files in the respective role directories
+For more details, please check the linked README files in the respective role directories.
 
 ### Ansible Tags and Host Groups
 
