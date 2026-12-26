@@ -7,6 +7,7 @@ test_cards:
 plumbings: []
 
 sendspin_version: "1.0.1"
+sendspin_architecture: "arm64"
 
 sendspin_config_dir: "/etc/sendspin"
 sendspin_state_dir: "/var/lib/sendspin_states"
