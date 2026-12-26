@@ -12,7 +12,7 @@
 - name: Install sendspin binary version {{ sendspin_version }}
   ansible.builtin.unarchive:
     remote_src: yes
-    src: "https://github.com/Sendspin/sendspin-cpp-cli/releases/download/v{{ sendspin_version }}/sendspin-cli-{{ sendspin_version}}-linux-arm64.tar.gz"
+    src: "https://github.com/Sendspin/sendspin-cpp-cli/releases/download/v{{ sendspin_version }}/sendspin-cli-{{ sendspin_version}}-linux-{{ sendspin_architecture }}.tar.gz"
     dest: /usr/local/bin
     mode: '0755'
     owner: root
@@ -20,7 +20,7 @@
     # Install the sendspin-cli binary only
     extra_opts:
       - "--strip-components=4"
-      - "sendspin-cli-{{ sendspin_version}}-linux-arm64/usr/local/bin/sendspin-cli"
+      - "sendspin-cli-{{ sendspin_version}}-linux-{{ sendspin_architecture }}/usr/local/bin/sendspin-cli"
   notify: Restart sendspin services
 
 - name: Create sendspin user
